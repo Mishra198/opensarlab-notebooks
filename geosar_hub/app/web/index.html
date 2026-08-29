@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoSAR Hub</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🛰 GeoSAR Hub</h1>
+  <nav>
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="jobs">Jobs</button>
+    <button class="tab" data-tab="catalog">Catalog</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+</header>
+
+<main id="tab-dashboard" class="tabpane active">
+  <aside id="sidebar">
+    <section>
+      <h2>1 · Region of interest</h2>
+      <p class="hint">Draw a rectangle or polygon on the map.</p>
+      <label>AOI name <input id="aoi-name" value="My AOI"></label>
+      <div id="roi-status" class="hint">No ROI drawn yet.</div>
+    </section>
+    <section>
+      <h2>2 · Data</h2>
+      <label>Mission <select id="mission"></select></label>
+      <label>Product <select id="product-level"></select></label>
+      <div class="row">
+        <label>From <input type="date" id="date-start"></label>
+        <label>To <input type="date" id="date-end"></label>
+      </div>
+      <label id="cloud-wrap">Max cloud cover (%) <input type="number" id="max-cloud" value="60" min="0" max="100"></label>
+      <label>Max results <input type="number" id="max-results" value="25" min="1" max="200"></label>
+      <button id="btn-search" class="primary">Search</button>
+    </section>
+    <section>
+      <h2>3 · Results</h2>
+      <div id="results" class="hint">Search to see scenes here.</div>
+    </section>
+    <section>
+      <h2>4 · Download &amp; store</h2>
+      <div id="storage-choices"></div>
+      <label class="checkline"><input type="checkbox" id="keep-local" checked> Keep a copy on this computer</label>
+      <button id="btn-download" class="primary" disabled>Download selected</button>
+    </section>
+  </aside>
+  <div id="map"></div>
+</main>
+
+<main id="tab-jobs" class="tabpane">
+  <h2>Background jobs</h2>
+  <table id="jobs-table"><thead><tr>
+    <th>Job</th><th>Status</th><th>Progress</th><th>Detail</th>
+  </tr></thead><tbody></tbody></table>
+</main>
+
+<main id="tab-catalog" class="tabpane">
+  <h2>Downloaded data</h2>
+  <table id="catalog-table"><thead><tr>
+    <th>Scene</th><th>Mission</th><th>AOI</th><th>Size</th><th>Stored in</th><th>When</th>
+  </tr></thead><tbody></tbody></table>
+</main>
+
+<main id="tab-settings" class="tabpane">
+  <h2>Credentials</h2>
+  <p class="hint">GeoSAR Hub asks here for every account it needs. Everything is
+  encrypted and stored only on this computer; saved secrets are never shown again.</p>
+  <div id="credentials"></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

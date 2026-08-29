@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# never commit user data or secrets
+credentials.enc
+credentials.key
+tokens/
+data/
+catalog.db
